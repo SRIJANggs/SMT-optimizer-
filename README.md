@@ -1,6 +1,5 @@
 # SMT-Based Superoptimizer
 
-BCSE307 Compiler Design — Project ID CD-SMT-01
 
 A working prototype that searches for provably optimal instruction
 sequences for small basic blocks, using the Z3 SMT solver to formally
@@ -33,13 +32,13 @@ input, not just tested ones.
 ```
 smt_superoptimizer/
 ├── src/
-│   ├── ir.py              # IR data structures (Member 2)
-│   ├── parser.py           # Text -> IR parser (Member 2)
-│   ├── candidate_gen.py    # Bounded candidate enumeration (Member 3)
-│   ├── smt_encoder.py      # IR -> Z3 bitvector expressions (Member 3)
-│   ├── equivalence.py      # UNSAT-based equivalence checking (Member 3)
-│   ├── cost_model.py       # simple_cost / weighted_cost (Member 4)
-│   └── superoptimizer.py   # End-to-end pipeline (Member 1 / 4)
+│   ├── ir.py              # IR data structures 
+│   ├── parser.py           # Text -> IR parser
+│   ├── candidate_gen.py    # Bounded candidate enumeration 
+│   ├── smt_encoder.py      # IR -> Z3 bitvector expressions 
+│   ├── equivalence.py      # UNSAT-based equivalence checking 
+│   ├── cost_model.py       # simple_cost / weighted_cost 
+│   └── superoptimizer.py   # End-to-end pipeline
 ├── tests/
 │   ├── test_ir_and_parser.py
 │   ├── test_candidate_gen.py
@@ -102,12 +101,7 @@ candidates were checked, and solve time.
   and `weighted_cost` (rough estimated-cycle weighting that penalizes
   MUL relative to ADD/shift/bitwise ops).
 
-## Pending for Review 3
 
-- Extend candidate generator / cost model tuning for larger benchmark
-  coverage (Hacker's Delight bit-trick set).
-- Add performance benchmarking across increasing block lengths.
-- Package results into the final comparison table and report.
 
 
 ## Additional benchmark coverage
