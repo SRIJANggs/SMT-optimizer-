@@ -1,0 +1,8 @@
+﻿benchmark,original_cost,optimized_cost,optimization_percentage,improved,candidates_checked,time_seconds,equivalence_verified,original_code,optimized_code
+1. Double-add -> single shift,2,1,50.00,True,18800,0.169996,True,"t0 = ADD x, x ; t1 = ADD t0, t0","t0 = SHL x, 2"
+2. Triple-add (3x) -> single multiply,2,2,0.00,False,18800,0.290998,True,"t0 = ADD x, x ; y = ADD t0, x","t0 = ADD x, x ; y = ADD t0, x"
+"3. Multiply-by-2 -> shift-left-1 (equal instruction count, cheaper cycles)",3,1,66.67,True,94,0.001064,True,"y = MUL x, 2","t0 = ADD x, x"
+4. Self-AND -> already minimal,1,1,0.00,False,94,0.000000,True,"y = AND x, x","y = AND x, x"
+"5. Self-XOR -> already minimal (zero), no shorter form exists",1,1,0.00,False,94,0.000000,True,"y = XOR x, x","y = XOR x, x"
+6. Already-minimal block with a constant operand,1,1,0.00,False,94,0.001106,True,"y = ADD x, 5","y = ADD x, 5"
+unnamed block,3,1,66.67,True,218800,0.808557,True,"t0 = ADD x, x ; t1 = ADD t0, t0 ; t2 = ADD t1, t1","t0 = SHL x, 3"
